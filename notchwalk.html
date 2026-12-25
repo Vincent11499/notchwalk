@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Notchwalk · Sewing pattern worksheet</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163e37;--muted:#52665c;--line:#c7c9b9;--paper:#f5f2e9;--card:#fffef8;--rust:#a43513;--mono:Consolas,'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:1180px;margin:auto;padding:0 28px}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-block:25px 22px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;font-family:Georgia,serif;font-weight:400}
+h1{font-size:38px;letter-spacing:-1.6px;display:flex;gap:12px;align-items:center}
+h2{font-size:30px;letter-spacing:-.8px}h3{font-size:23px}
+.brand{width:45px;height:45px;color:var(--card);background:var(--ink);border-radius:50%;display:grid;place-content:center}
+.kicker,th,.tag{font:600 12px/1.4 var(--mono);letter-spacing:1.3px;text-transform:uppercase}
+button,select,textarea,input{font:inherit;color:inherit;border:1px solid #adb5a9;background:var(--card);padding:9px 11px;border-radius:5px}
+select,textarea,input{width:100%;display:block;margin-top:6px;min-height:43px}
+button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#e8eddc}
+button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#23655a}
+:focus-visible{outline:3px solid #168072;outline-offset:2px}
+.top{border-block:1px solid var(--line);padding:14px 0;margin-bottom:24px;display:flex;gap:12px;align-items:center}
+.top label{flex:1;display:flex;gap:14px;align-items:center}#sample{max-width:360px;margin-top:0;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(310px,36fr) minmax(0,64fr);gap:22px;align-items:start}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:24px;min-width:0}
+.inputs{display:grid;gap:16px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:14px;font-weight:600;min-width:0}
+textarea,input,select{font:normal 15px/1.45 var(--mono)}
+select{font-family:system-ui,sans-serif}textarea{resize:vertical;min-height:116px}
+small,.hint,footer{font-size:13px;color:var(--muted)}small{display:block;margin-top:5px}
+.cols{display:grid;grid-template-columns:1fr 95px;gap:12px}
+.output{display:grid;gap:15px;--signal:var(--rust)}
+.output[data-state=PASS]{--signal:#146245}.output[data-state=REVIEW]{--signal:#77540c}
+.tag{padding:5px 9px;border:1px solid;border-radius:4px;color:var(--signal)}
+#verdict{font-size:clamp(28px,3vw,40px);letter-spacing:-1.3px;margin-top:9px}
+#why{margin-top:8px;color:var(--muted);font-size:15px}
+#plot{border-block:1px solid #d6d7cb;background-color:#f8f7ee;background-image:linear-gradient(#335c4210 1px,transparent 1px),linear-gradient(90deg,#335c4210 1px,transparent 1px);background-size:14px 14px;padding:12px}
+#plot svg{display:block;width:100%;max-height:210px}#plot text{font:15px var(--mono);fill:var(--ink)}
+table{width:100%;text-align:right;border-collapse:collapse;font:15px/1.4 var(--mono);font-variant-numeric:tabular-nums}th{font-size:11px;color:var(--muted);letter-spacing:.6px}
+th,td{padding:9px 5px;border-bottom:1px solid #e1e1d7}
+th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}td:first-child{max-width:156px}
+tfoot td{font-weight:bold;border:0}.bad{font-weight:bold;color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+#table{overflow-x:auto}
+details{border-top:1px dashed var(--line);padding-top:14px}
+summary{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+#note p{margin:10px 0;font-size:15px}pre{font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f2e9;padding:12px}
+footer{padding-block:18px 25px}
+@media(max-width:830px){.layout{grid-template-columns:1fr}.output{grid-row:1}.panel{padding:18px}.top{margin-bottom:16px}main,header,footer{padding-inline:16px}.wide{display:none}h1{font-size:30px}header{padding-block:16px}.brand{width:38px;height:38px}.top label{display:block}#sample{margin-top:5px}.top{align-items:end}.top button{min-height:43px}#plot{padding:4px}footer{flex-wrap:wrap}.split{gap:8px}td,th{padding-inline:4px}th{font-size:10px}table{font-size:13px}}
+@media print{body{background:white}header button,.top,.wide,footer{display:none}.layout{display:block}.inputs{break-inside:avoid}.panel{margin-bottom:10px}.output{break-inside:avoid}textarea{field-sizing:content;height:auto}#plot{background:white}main,header{padding:0}.bad{color:black}details{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M1 8H12L16 14 20 8H31M1 24H12L16 18 20 24H31" stroke="currentColor" stroke-width="2"/><path d="M2 16H30" stroke="#ffbc76" stroke-dasharray="3 3"/></svg></span>Notchwalk</h1>
+  <span class="kicker wide">Pattern room &nbsp;/&nbsp; Seam worksheet</span>
+  <button class="primary" id="print">Print report</button>
+</header>
+<main>
+  <div class="top">
+    <label><span class="kicker">Try a case</span><select id="sample">
+      <option value="balance">Equal totals, misplaced notch</option>
+      <option value="fit">Intentional ease</option>
+      <option value="drift">Extra length after ease</option>
+      <option value="reverse">Walk B from the opposite end</option>
+      <option value="datum">Measured on the cut edge</option>
+      <option value="direction">Unknown direction</option>
+      <option value="marks">Missing notch</option>
+      <option value="allowance">Incomplete ease plan</option>
+    </select></label>
+    <span class="hint wide">Changes stay on this device</span><button id="reset">Reset case</button>
+  </div>
+  <div class="layout">
+    <section class="panel inputs" id="inputs">
+      <h2>Walk two seams</h2>
+      <p class="hint">Enter one mark and its cumulative distance per line. Start at 0, include the end and use matching names on both pieces. All distances are in mm.</p>
+      <div class="split">
+        <label>Piece A<textarea rows="4" id="a" spellcheck="false"></textarea></label>
+        <label>Piece B<textarea rows="4" id="b" spellcheck="false"></textarea></label>
+      </div>
+      <label>Where did you measure?<select id="basis"><option value="stitch">Stitching lines</option><option value="cut">Cut edges</option><option value="unknown">Unsure</option></select></label>
+      <label>Direction of B relative to A<select id="direction"><option value="same">Same starting end</option><option value="reverse">Opposite starting end</option><option value="unknown">Unknown</option></select></label>
+      <div class="cols">
+        <label>Planned ease<input id="ease" autocomplete="off"></label>
+        <label>Tolerance<input id="tolerance" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="hint">Use one signed ease value per interval in A order, separated by spaces. +6 means B should be 6 mm longer. Enter 0 for equal lengths. Tolerance applies to each interval.</p>
+      <button id="download">Save measurements as JSON</button>
+    </section>
+    <section class="panel output" id="output">
+      <div aria-live="polite">
+        <div class="between"><span class="kicker">Comparison &nbsp;/&nbsp; mm</span><strong class="tag" id="status"></strong></div>
+        <h2 id="verdict"></h2><p id="why"></p>
+      </div>
+      <div id="plot"></div>
+      <div id="table"></div>
+      <details id="details">
+        <summary id="summary"></summary>
+        <div id="note"></div>
+        <p class="hint">The saved Knolo receipt covers retrieval of the general rule. Your entries are checked locally and are outside the receipt. Run npm run replay in the repository to verify the evidence.</p>
+        <pre id="cite"></pre>
+      </details>
+    </section>
+  </div>
+</main>
+<footer><span>Measure along the stitch line. Always confirm placement on the pattern.</span><span>Offline · Apache-2.0 · v1.0</span></footer>
+<script>
+"use strict";
+// All distances are in mm at the interface. Keep integer tenths internally,
+// including when adding signed amounts of ease over many intervals.
+function tenths(value) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  const scaled = value * 10;
+  return Number.isSafeInteger(scaled) && scaled / 10 === value ? BigInt(scaled) : null;
+}
+
+function mm(ticks) {
+  const value = Number(ticks) / 10;
+  return tenths(value) === ticks ? value : null;
+}
+
+function review(rule, message) {
+  return { status: "REVIEW", rule, message, segments: [], totals: null };
+}
+
+function readMarks(points) {
+  if (!Array.isArray(points) || points.length < 2) return null;
+  const seen = new Set();
+  const marks = [];
+  let previous = null;
+  for (const point of points) {
+    if (!point || typeof point !== "object" || Array.isArray(point)) return null;
+    const { id } = point;
+    if (typeof id !== "string" || !id || id.trim() !== id || seen.has(id)) return null;
+    const at = tenths(point.mm);
+    if (at === null || (previous === null ? at !== 0n : at <= previous)) return null;
+    marks.push({ id, at });
+    seen.add(id);
+    previous = at;
+  }
+  return marks;
+}
+
+function within(value, limit) {
+  return value >= -limit && value <= limit;
+}
+
+/**
+ * Compare two measured stitching lines at corresponding marks.
+ * Ease always follows A's intervals, even when B is reversed.
+ * A positive residual means B is longer than A plus the intended ease.
+ */
+function walk(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input) || input.basis !== "stitch") {
+    return review("datum", "Measure both pieces along the stitching line and confirm the measurement basis.");
+  }
+  if (input.direction !== "same" && input.direction !== "reverse") {
+    return review("direction", "Confirm whether B runs in the same or opposite direction as A.");
+  }
+
+  const a = readMarks(input.a);
+  const b = readMarks(input.b);
+  if (!a || !b) {
+    return review("marks", "Use unique mark IDs and at least two positions per piece. Start at 0 and increase in steps of 0.1 mm or larger, with at most one decimal place.");
+  }
+  const lengthA = a[a.length - 1].at;
+  const lengthB = b[b.length - 1].at;
+  if (input.direction === "reverse") {
+    // Only the private copy changes. Validate raw positions before reversing.
+    b.reverse();
+    for (const mark of b) mark.at = lengthB - mark.at;
+  }
+  if (a.length !== b.length || a.some((mark, i) => mark.id !== b[i].id)) {
+    return review("marks", "Match every mark ID, including both endpoints, in the selected walking direction.");
+  }
+
+  const limit = tenths(input.tolerance);
+  if (limit === null || limit < 0n) {
+    return review("allowance", "Enter a non-negative tolerance in mm with at most one decimal place.");
+  }
+  if (!Array.isArray(input.ease) || input.ease.length !== a.length - 1) {
+    return review("allowance", "Enter the intended ease for every interval in A order. Use 0 for no ease.");
+  }
+
+  const segments = [];
+  let totalEase = 0n;
+  for (let i = 1; i < a.length; i++) {
+    const ease = tenths(input.ease[i - 1]);
+    if (ease === null) {
+      return review("allowance", "Use signed numbers for ease in mm, with at most one decimal place.");
+    }
+    const spanA = a[i].at - a[i - 1].at;
+    const spanB = b[i].at - b[i - 1].at;
+    if (spanA + ease <= 0n) {
+      return review("allowance", "Each planned length on B must remain positive after ease.");
+    }
+    const residual = spanB - spanA - ease;
+    const segment = {
+      from: a[i - 1].id, to: a[i].id,
+      a: mm(spanA), b: mm(spanB), ease: mm(ease),
+      residual: mm(residual), ok: within(residual, limit),
+    };
+    if (segment.a === null || segment.b === null) {
+      return review("marks", "An interval is too large to report accurately in tenths of a millimeter.");
+    }
+    if (segment.residual === null) {
+      return review("allowance", "An interval difference is too large to report accurately.");
+    }
+    segments.push(segment);
+    totalEase += ease;
+  }
+
+  const net = lengthB - lengthA - totalEase;
+  const totals = { a: mm(lengthA), b: mm(lengthB), ease: mm(totalEase), residual: mm(net) };
+  if (totals.ease === null || totals.residual === null) {
+    return review("allowance", "The total is too large to report accurately in tenths of a millimeter.");
+  }
+  if (segments.every(segment => segment.ok)) {
+    return { status: "PASS", rule: "fit", message: "Every interval is within tolerance after ease.", segments, totals };
+  }
+  if (within(net, limit)) {
+    return { status: "CHECK", rule: "balance", message: "The total is within tolerance, but individual intervals are out. Check the position of the intervening marks.", segments, totals };
+  }
+  return { status: "CHECK", rule: "drift", message: "The total and at least one interval exceed tolerance after ease. Recheck the marked intervals.", segments, totals };
+}
+
+// Original synthetic measurements. Cumulative values are in millimetres.
+const point = (id, mm) => ({ id, mm });
+const line = (n, end = 200) => [point("Start", 0), point("N", n), point("End", end)];
+const baseline = {
+  basis: "stitch", direction: "same", tolerance: 1,
+  a: line(80), b: line(90), ease: [0, 0]
+};
+const cases = {
+  balance: baseline,
+  drift: { ...baseline, b: line(80, 206), ease: [0, 2] },
+  fit: { ...baseline, b: line(86, 206), ease: [6, 0] },
+  datum: { ...baseline, basis: "cut" },
+  direction: { ...baseline, direction: "unknown" },
+  marks: { ...baseline, b: [point("Start", 0), point("End", 200)] },
+  allowance: { ...baseline, ease: [0] }
+};
+
+// Only the rule title travels to MCP. No measurements or user labels.
+const queries = {
+  "balance": "Cancelling errors between notches",
+  "drift": "Persistent length difference",
+  "fit": "Interval acceptance after ease",
+  "datum": "Stitching line reference",
+  "direction": "Opposite starting ends",
+  "marks": "Landmark sequence check",
+  "allowance": "Signed ease schedule"
+};
+
+const rules = {"balance":{"body":["Two 200 mm seams can disagree at the join. Walk A from Start through N to End at 0, 80, 200 mm. B reads 0, 90, 200 in the same direction. With zero planned ease, B has 10 mm extra before N and is 10 mm short after N. The net difference vanishes. At a 1 mm tolerance both intervals still need checking.","Hold the endpoints fixed. Re-walk the stitching lines up to N, check the size and corresponding marks, then confirm where ease belongs before moving a mark. Report both signed residuals. A balanced total cannot clear a failed interval or identify which piece is wrong."],"verified":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_576f6438336c46fea0fcaaa2","byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d0b6d32273a0c40b3aa78bc8f1d648a85e6b28cdac92139ee9616679acebcb7e","pack":{"byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"}}},"drift":{"body":["After matching the marks, subtract each A span and that span's signed ease from its B span. When at least one absolute residual exceeds tolerance and the net residual also exceeds it, report both the net and the failing spans. A positive residual means extra length on B beyond plan. A negative one means a shortfall.","For A spans 80 and 120 mm, B spans 80 and 126, planned ease 0 and 2, the residuals are 0 and +4 mm. At 1 mm tolerance, revisit the second span, including its endpoints and the prescribed ease. Do not distribute the extra length by default."],"verified":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_3c9a7b0bf39242e885f46bba","byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-c8357c8a2d3a056ad4544de2c2c2b907d1cdeb49e8d9efda1f5af1b44bba6c99","pack":{"byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"}}},"fit":{"body":["A span passes when the absolute value of B minus A minus planned ease is at most the chosen tolerance. Every span must pass. For A spans 80 and 120 mm, B spans 86 and 120, and ease +6 and 0, both residuals are zero. Removing the ease would change that decision even with exactly the same measurements.","Apply this limit per interval. Two residuals of +1 mm both pass a 1 mm limit while their sum is +2 mm. Show the sum separately if the workshop has an end-to-end limit. A pass checks the entered lengths only. It says nothing about fabric response, fit on a body, or a missing notch on both pieces."],"verified":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_4c836404514a468aa1cbc567","byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-4b16817e40da7fc461f4d5da6a80231a6fb1c391f25ac7af7f1870f29aa6fc3b","pack":{"byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"}}},"datum":{"body":["Choose the same size and the two corresponding seam intersections. Measure along each stitching line from one intersection to the next, recording cumulative millimetres at every notch. Follow the curve. A straight chord skips part of a curve, while a parallel cut edge can have a different radius and length.","If either reading comes from the cut edge or its reference is unknown, pause. Ask for the stitching-line measurements on both pieces. Subtracting a single seam allowance from the total cannot recover the arc length."],"verified":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_8dfb9a7629084886b58cd160","byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-84cc731f4b3937e5b0ad2d26333a7c2546edf510f5a19ef06aaefc7307bf2ba5","pack":{"byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"}}},"direction":{"body":["Confirm which seam intersections correspond before comparing ordered marks. If B was walked from the other end, take its marks in reverse order and replace each position x by the full length of B minus x. Apply this exactly once. Keep the ease plan in A order.","For B recorded as End at 0, N at 110 and Start at 200 mm, the comparable positions are Start at 0, N at 90 and End at 200. Reversing only the names puts N in the wrong place. If direction is unknown, ask which end was used. Do not pick the orientation with the smaller error."],"verified":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_5f3abc9162084aa6894efec4","byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d8031c3c95b47f9e00bea8c48285383dd118285c8e7f7ace20f122ab4551d481","pack":{"byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"}}},"marks":{"body":["Record at least two marks including both endpoints. Give each mark a unique, case-sensitive name on each piece. Use cumulative millimetres from zero, strictly increasing, with at most one decimal place. After adjusting for direction the two sequences of names must match exactly.","If A reads Start, Front, Crown, End but B reads Start, Crown, End, stop at the first unmatched name. Recheck the paper pattern and size. Sorting names, interpolating a missing mark or silently pairing by index can manufacture a match. Compare lengths only after the sequence is resolved."],"verified":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_02979cdaf25f4fca94388c22","byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-b2d3f4d6752d6399a5a675b99d00ed8a861a2acced03701582071efab587c789","pack":{"byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"}}},"allowance":{"body":["For each interval in A order, record the expected B length minus the A length. Use positive ease for extra length on B, negative for extra length on A, and explicit zero for equal lengths. Ease is a design input. Copying the observed differences into the plan would make every measurement pass.","Supply one value per interval and a nonnegative per-interval tolerance, all in millimetres with at most one decimal place. Each A span plus ease must remain positive. If the plan gives only a total, ask how it is distributed. Never divide it equally without evidence. Keep the tolerance separate from the intended ease."],"verified":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_fe0311eaea6c46c882eba18c","byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-f3b86e8e08ee9a569733960a1cbc647d09de0514b3f8d8f765464a6cb0927d75","pack":{"byteSha256":"46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3","stateRoot":"sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"}}}};
+
+const el = id => document.getElementById(id);
+const val = id => el(id).value;
+const signed = n => (n > 0 ? "+" : "") + n;
+const decimal = s => /^[+-]?(?:\d+(?:\.\d)?|\.\d)$/.test(s) && Math.abs(Number(s)) <= 1e7 ? Number(s) : null;
+const parts = text => text.trim() ? text.trim().split(/\s+/) : [];
+function marks(id) {
+  return val(id).trim().split(/\r?\n/).filter(line => line.trim()).map(line => {
+    const tokens = parts(line);
+    return {mm: decimal(tokens.pop()), id: tokens.join(" ")};
+  });
+}
+function input() {
+  return {a:marks("a"), b:marks("b"), ease:parts(val("ease")).map(decimal),
+    basis:val("basis"), direction:val("direction"), tolerance:decimal(val("tolerance").trim())};
+}
+function loadCase() {
+  const reverse = val("sample") === "reverse";
+  const data = structuredClone(cases[reverse ? "balance" : val("sample")]);
+  if (reverse) {
+    data.b = data.b.reverse().map(p => ({id:p.id, mm:200-p.mm}));
+    data.direction = "reverse";
+  }
+  for (const id of ["a","b"]) el(id).value = data[id].map(p => p.id + " " + p.mm).join("\n");
+  for (const id of ["basis","direction","tolerance"]) el(id).value = data[id];
+  el("ease").value = data.ease.join(" ");
+  render();
+}
+function draw(result) {
+  const plot = el("plot");
+  plot.replaceChildren();
+  if (!result.totals) {
+    const title = document.createElement("h3");
+    title.textContent = queries[result.rule];
+    plot.append(title, document.createElement("br"), rules[result.rule].body[0]);
+    return;
+  }
+  const {totals:t, segments} = result;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  const tiny = plot.clientWidth < 460;
+  const w = tiny ? 338 : 540;
+  svg.setAttribute("viewBox","0 0 "+w+" 144");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","Planned and measured lengths on B, aligned at their start. Detailed values follow.");
+  function shape(tag,attrs,label) {
+    const node = document.createElementNS(svg.namespaceURI,tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    if(label !== undefined) node.textContent=label;
+    svg.append(node);
+  }
+  const x = mm => 14 + (w-28)*mm/Math.max(t.a+t.ease,t.b);
+  const ink="#163e37", rust="#b4401b";
+  let plan=0, actual=0;
+  for (const s of segments) {
+    const p=plan, b=actual;
+    plan += s.a+s.ease;
+    actual += s.b;
+    shape("polygon",{points:[x(p)+",41",x(plan)+",41",x(actual)+",102",x(b)+",102"].join(" "),fill:s.ok?"#2a806920":"#dd582511"});
+    shape("line",{x1:x(plan),x2:x(actual),y1:41,y2:102,stroke:s.ok?ink:rust,"stroke-width":1.5,"stroke-dasharray":"4 3"});
+  }
+  for(const [y,end,caption] of [[41,t.a+t.ease,"Plan"],[102,t.b,"Measured"]]) {
+    const up=y===41;
+    const base=up?20:131;
+    shape("text",{x:14,y:base},caption+" B");
+    shape("text",{x:w-14,y:base,"text-anchor":"end"},Number(end.toFixed(1))+" mm");
+    shape("line",{x1:x(0),x2:x(end),y1:y,y2:y,stroke:ink,"stroke-width":2});
+    shape("circle",{cx:x(0),cy:y,r:4,fill:ink});
+    let mm=0;
+    for(const s of segments){
+      mm+=up?s.a+s.ease:s.b;
+      const mark=x(mm);
+      shape("path",{d:"M"+(mark-5)+" "+(y+(up?-9:9))+" h10 L"+mark+" "+y+" Z",fill:s.ok?ink:rust});
+    }
+  }
+  const key=document.createElement("small");
+  key.textContent="Dashed lines connect corresponding marks. The plan adds the specified ease to A.";
+  plot.append(svg,key);
+}
+function render() {
+  const data=input(), r=walk(data);
+  el("output").dataset.state=r.status;
+  el("status").textContent=r.status;
+  const t=r.totals;
+  const title = {fit:"Within tolerance",drift:"Length mismatch",balance:t && t.residual===0?"Totals match. Intervals don’t.":"Check the interior marks"};
+  el("verdict").textContent=title[r.rule] || "Confirm the inputs";
+  el("why").textContent=r.message;
+  draw(r);
+  const area=el("table");
+  area.replaceChildren();
+  if(t) {
+    const table=document.createElement("table");
+    function row(parent,values,bad=false,tag="td") {
+      const tr=parent.insertRow();
+      values.forEach((value,i)=>{
+        const cell=document.createElement(tag);
+        cell.textContent=value;
+        if (bad && i===4) cell.className="bad";
+        tr.append(cell);
+      });
+    }
+    row(table.createTHead(),["Span","A","B","Ease","Residual"],false,"th");
+    const body=table.createTBody();
+    for(const s of r.segments) row(body,[s.from+" → "+s.to,s.a,s.b,signed(s.ease),signed(s.residual)+(s.ok?"":" !")],!s.ok);
+    row(table.createTFoot(),["Total",t.a,t.b,signed(t.ease),signed(t.residual)]);
+    const key=document.createElement("small");
+    key.textContent="Residual = B − A − ease. An exclamation mark flags an interval beyond ±"+data.tolerance+" mm.";
+    area.append(table,key);
+  }
+  el("summary").textContent="Rule & receipt · "+queries[r.rule];
+  const evidence=rules[r.rule];
+  el("note").replaceChildren(...evidence.body.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
+  el("cite").textContent=JSON.stringify({query:queries[r.rule],verify:evidence.verified,cite:evidence.cite},null,2);
+}
+el("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(input(),null,2)+"\n"],{type:"application/json"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="seam.json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+el("sample").onchange=el("reset").onclick=loadCase;
+el("inputs").oninput=render;
+el("print").onclick=()=>window.print();
+window.addEventListener("resize",render);
+loadCase();
+</script>
+</body>
+</html>

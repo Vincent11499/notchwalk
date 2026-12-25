@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Notchwalk · Sewing pattern worksheet</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163e37;--muted:#52665c;--line:#c7c9b9;--paper:#f5f2e9;--card:#fffef8;--rust:#a43513;--mono:Consolas,'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:1180px;margin:auto;padding:0 28px}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-block:25px 22px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;font-family:Georgia,serif;font-weight:400}
+h1{font-size:38px;letter-spacing:-1.6px;display:flex;gap:12px;align-items:center}
+h2{font-size:30px;letter-spacing:-.8px}h3{font-size:23px}
+.brand{width:45px;height:45px;color:var(--card);background:var(--ink);border-radius:50%;display:grid;place-content:center}
+.kicker,th,.tag{font:600 12px/1.4 var(--mono);letter-spacing:1.3px;text-transform:uppercase}
+button,select,textarea,input{font:inherit;color:inherit;border:1px solid #adb5a9;background:var(--card);padding:9px 11px;border-radius:5px}
+select,textarea,input{width:100%;display:block;margin-top:6px;min-height:43px}
+button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#e8eddc}
+button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#23655a}
+:focus-visible{outline:3px solid #168072;outline-offset:2px}
+.top{border-block:1px solid var(--line);padding:14px 0;margin-bottom:24px;display:flex;gap:12px;align-items:center}
+.top label{flex:1;display:flex;gap:14px;align-items:center}#sample{max-width:360px;margin-top:0;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(310px,36fr) minmax(0,64fr);gap:22px;align-items:start}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:24px;min-width:0}
+.inputs{display:grid;gap:16px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:14px;font-weight:600;min-width:0}
+textarea,input,select{font:normal 15px/1.45 var(--mono)}
+select{font-family:system-ui,sans-serif}textarea{resize:vertical;min-height:116px}
+small,.hint,footer{font-size:13px;color:var(--muted)}small{display:block;margin-top:5px}
+.cols{display:grid;grid-template-columns:1fr 95px;gap:12px}
+.output{display:grid;gap:15px;--signal:var(--rust)}
+.output[data-state=PASS]{--signal:#146245}.output[data-state=REVIEW]{--signal:#77540c}
+.tag{padding:5px 9px;border:1px solid;border-radius:4px;color:var(--signal)}
+#verdict{font-size:clamp(28px,3vw,40px);letter-spacing:-1.3px;margin-top:9px}
+#why{margin-top:8px;color:var(--muted);font-size:15px}
+#plot{border-block:1px solid #d6d7cb;background-color:#f8f7ee;background-image:linear-gradient(#335c4210 1px,transparent 1px),linear-gradient(90deg,#335c4210 1px,transparent 1px);background-size:14px 14px;padding:12px}
+#plot svg{display:block;width:100%;max-height:210px}#plot text{font:15px var(--mono);fill:var(--ink)}
+table{width:100%;text-align:right;border-collapse:collapse;font:15px/1.4 var(--mono);font-variant-numeric:tabular-nums}th{font-size:11px;color:var(--muted);letter-spacing:.6px}
+th,td{padding:9px 5px;border-bottom:1px solid #e1e1d7}
+th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}td:first-child{max-width:156px}
+tfoot td{font-weight:bold;border:0}.bad{font-weight:bold;color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+#table{overflow-x:auto}
+details{border-top:1px dashed var(--line);padding-top:14px}
+summary{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+#note p{margin:10px 0;font-size:15px}pre{font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f2e9;padding:12px}
+footer{padding-block:18px 25px}
+@media(max-width:830px){.layout{grid-template-columns:1fr}.output{grid-row:1}.panel{padding:18px}.top{margin-bottom:16px}main,header,footer{padding-inline:16px}.wide{display:none}h1{font-size:30px}header{padding-block:16px}.brand{width:38px;height:38px}.top label{display:block}#sample{margin-top:5px}.top{align-items:end}.top button{min-height:43px}#plot{padding:4px}footer{flex-wrap:wrap}.split{gap:8px}td,th{padding-inline:4px}th{font-size:10px}table{font-size:13px}}
+@media print{body{background:white}header button,.top,.wide,footer{display:none}.layout{display:block}.inputs{break-inside:avoid}.panel{margin-bottom:10px}.output{break-inside:avoid}textarea{field-sizing:content;height:auto}#plot{background:white}main,header{padding:0}.bad{color:black}details{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M1 8H12L16 14 20 8H31M1 24H12L16 18 20 24H31" stroke="currentColor" stroke-width="2"/><path d="M2 16H30" stroke="#ffbc76" stroke-dasharray="3 3"/></svg></span>Notchwalk</h1>
+  <span class="kicker wide">Pattern room &nbsp;/&nbsp; Seam worksheet</span>
+  <button class="primary" id="print">Print report</button>
+</header>
+<main>
+  <div class="top">
+    <label><span class="kicker">Try a case</span><select id="sample">
+      <option value="balance">Equal totals, misplaced notch</option>
+      <option value="fit">Intentional ease</option>
+      <option value="drift">Extra length after ease</option>
+      <option value="reverse">Walk B from the opposite end</option>
+      <option value="datum">Measured on the cut edge</option>
+      <option value="direction">Unknown direction</option>
+      <option value="marks">Missing notch</option>
+      <option value="allowance">Incomplete ease plan</option>
+    </select></label>
+    <span class="hint wide">Changes stay on this device</span><button id="reset">Reset case</button>
+  </div>
+  <div class="layout">
+    <section class="panel inputs" id="inputs">
+      <h2>Walk two seams</h2>
+      <p class="hint">Enter one mark and its cumulative distance per line. Start at 0, include the end and use matching names on both pieces. All distances are in mm.</p>
+      <div class="split">
+        <label>Piece A<textarea rows="4" id="a" spellcheck="false"></textarea></label>
+        <label>Piece B<textarea rows="4" id="b" spellcheck="false"></textarea></label>
+      </div>
+      <label>Where did you measure?<select id="basis"><option value="stitch">Stitching lines</option><option value="cut">Cut edges</option><option value="unknown">Unsure</option></select></label>
+      <label>Direction of B relative to A<select id="direction"><option value="same">Same starting end</option><option value="reverse">Opposite starting end</option><option value="unknown">Unknown</option></select></label>
+      <div class="cols">
+        <label>Planned ease<input id="ease" autocomplete="off"></label>
+        <label>Tolerance<input id="tolerance" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="hint">Use one signed ease value per interval in A order, separated by spaces. +6 means B should be 6 mm longer. Enter 0 for equal lengths. Tolerance applies to each interval.</p>
+      <button id="download">Save measurements as JSON</button>
+    </section>
+    <section class="panel output" id="output">
+      <div aria-live="polite">
+        <div class="between"><span class="kicker">Comparison &nbsp;/&nbsp; mm</span><strong class="tag" id="status"></strong></div>
+        <h2 id="verdict"></h2><p id="why"></p>
+      </div>
+      <div id="plot"></div>
+      <div id="table"></div>
+      <details id="details">
+        <summary id="summary"></summary>
+        <div id="note"></div>
+        <p class="hint">The saved Knolo receipt covers retrieval of the general rule. Your entries are checked locally and are outside the receipt. Run npm run replay in the repository to verify the evidence.</p>
+        <pre id="cite"></pre>
+      </details>
+    </section>
+  </div>
+</main>
+<footer><span>Measure along the stitch line. Always confirm placement on the pattern.</span><span>Offline · Apache-2.0 · v1.0</span></footer>
+<script>
+"use strict";
+/* INLINE */
+const el = id => document.getElementById(id);
+const val = id => el(id).value;
+const signed = n => (n > 0 ? "+" : "") + n;
+const decimal = s => /^[+-]?(?:\d+(?:\.\d)?|\.\d)$/.test(s) && Math.abs(Number(s)) <= 1e7 ? Number(s) : null;
+const parts = text => text.trim() ? text.trim().split(/\s+/) : [];
+function marks(id) {
+  return val(id).trim().split(/\r?\n/).filter(line => line.trim()).map(line => {
+    const tokens = parts(line);
+    return {mm: decimal(tokens.pop()), id: tokens.join(" ")};
+  });
+}
+function input() {
+  return {a:marks("a"), b:marks("b"), ease:parts(val("ease")).map(decimal),
+    basis:val("basis"), direction:val("direction"), tolerance:decimal(val("tolerance").trim())};
+}
+function loadCase() {
+  const reverse = val("sample") === "reverse";
+  const data = structuredClone(cases[reverse ? "balance" : val("sample")]);
+  if (reverse) {
+    data.b = data.b.reverse().map(p => ({id:p.id, mm:200-p.mm}));
+    data.direction = "reverse";
+  }
+  for (const id of ["a","b"]) el(id).value = data[id].map(p => p.id + " " + p.mm).join("\n");
+  for (const id of ["basis","direction","tolerance"]) el(id).value = data[id];
+  el("ease").value = data.ease.join(" ");
+  render();
+}
+function draw(result) {
+  const plot = el("plot");
+  plot.replaceChildren();
+  if (!result.totals) {
+    const title = document.createElement("h3");
+    title.textContent = queries[result.rule];
+    plot.append(title, document.createElement("br"), rules[result.rule].body[0]);
+    return;
+  }
+  const {totals:t, segments} = result;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  const tiny = plot.clientWidth < 460;
+  const w = tiny ? 338 : 540;
+  svg.setAttribute("viewBox","0 0 "+w+" 144");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","Planned and measured lengths on B, aligned at their start. Detailed values follow.");
+  function shape(tag,attrs,label) {
+    const node = document.createElementNS(svg.namespaceURI,tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    if(label !== undefined) node.textContent=label;
+    svg.append(node);
+  }
+  const x = mm => 14 + (w-28)*mm/Math.max(t.a+t.ease,t.b);
+  const ink="#163e37", rust="#b4401b";
+  let plan=0, actual=0;
+  for (const s of segments) {
+    const p=plan, b=actual;
+    plan += s.a+s.ease;
+    actual += s.b;
+    shape("polygon",{points:[x(p)+",41",x(plan)+",41",x(actual)+",102",x(b)+",102"].join(" "),fill:s.ok?"#2a806920":"#dd582511"});
+    shape("line",{x1:x(plan),x2:x(actual),y1:41,y2:102,stroke:s.ok?ink:rust,"stroke-width":1.5,"stroke-dasharray":"4 3"});
+  }
+  for(const [y,end,caption] of [[41,t.a+t.ease,"Plan"],[102,t.b,"Measured"]]) {
+    const up=y===41;
+    const base=up?20:131;
+    shape("text",{x:14,y:base},caption+" B");
+    shape("text",{x:w-14,y:base,"text-anchor":"end"},Number(end.toFixed(1))+" mm");
+    shape("line",{x1:x(0),x2:x(end),y1:y,y2:y,stroke:ink,"stroke-width":2});
+    shape("circle",{cx:x(0),cy:y,r:4,fill:ink});
+    let mm=0;
+    for(const s of segments){
+      mm+=up?s.a+s.ease:s.b;
+      const mark=x(mm);
+      shape("path",{d:"M"+(mark-5)+" "+(y+(up?-9:9))+" h10 L"+mark+" "+y+" Z",fill:s.ok?ink:rust});
+    }
+  }
+  const key=document.createElement("small");
+  key.textContent="Dashed lines connect corresponding marks. The plan adds the specified ease to A.";
+  plot.append(svg,key);
+}
+function render() {
+  const data=input(), r=walk(data);
+  el("output").dataset.state=r.status;
+  el("status").textContent=r.status;
+  const t=r.totals;
+  const title = {fit:"Within tolerance",drift:"Length mismatch",balance:t && t.residual===0?"Totals match. Intervals don’t.":"Check the interior marks"};
+  el("verdict").textContent=title[r.rule] || "Confirm the inputs";
+  el("why").textContent=r.message;
+  draw(r);
+  const area=el("table");
+  area.replaceChildren();
+  if(t) {
+    const table=document.createElement("table");
+    function row(parent,values,bad=false,tag="td") {
+      const tr=parent.insertRow();
+      values.forEach((value,i)=>{
+        const cell=document.createElement(tag);
+        cell.textContent=value;
+        if (bad && i===4) cell.className="bad";
+        tr.append(cell);
+      });
+    }
+    row(table.createTHead(),["Span","A","B","Ease","Residual"],false,"th");
+    const body=table.createTBody();
+    for(const s of r.segments) row(body,[s.from+" → "+s.to,s.a,s.b,signed(s.ease),signed(s.residual)+(s.ok?"":" !")],!s.ok);
+    row(table.createTFoot(),["Total",t.a,t.b,signed(t.ease),signed(t.residual)]);
+    const key=document.createElement("small");
+    key.textContent="Residual = B − A − ease. An exclamation mark flags an interval beyond ±"+data.tolerance+" mm.";
+    area.append(table,key);
+  }
+  el("summary").textContent="Rule & receipt · "+queries[r.rule];
+  const evidence=rules[r.rule];
+  el("note").replaceChildren(...evidence.body.map(s=>{const p=document.createElement("p");p.textContent=s;return p;}));
+  el("cite").textContent=JSON.stringify({query:queries[r.rule],verify:evidence.verified,cite:evidence.cite},null,2);
+}
+el("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(input(),null,2)+"\n"],{type:"application/json"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="seam.json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+el("sample").onchange=el("reset").onclick=loadCase;
+el("inputs").oninput=render;
+el("print").onclick=()=>window.print();
+window.addEventListener("resize",render);
+loadCase();
+</script>
+</body>
+</html>

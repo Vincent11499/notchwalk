@@ -1,0 +1,104 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3",
+    "stateRoot": "sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_576f6438336c46fea0fcaaa2",
+    "createdAt": "2026-12-25T14:30:34.636Z",
+    "imageId": "skills",
+    "byteSha256": "46f97c45b9272bf8b239afe482eae64d2c80eb3dec839ffd778e2658969c26c3",
+    "stateRoot": "sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491",
+    "query": "Cancelling errors between notches",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 11,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "cancelling",
+              "phrase": false
+            },
+            {
+              "text": "errors",
+              "phrase": false
+            },
+            {
+              "text": "notches",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-32aa8588433aaa2981375edd530462e7ac0e151c7db28c6bd8a459a2e13e7c12",
+      "hits": [
+        {
+          "objectId": "sha256-310cca470ad655e88c949409959a30be4c65a5fc182700b262e31b0f041a0966",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-0df1f601599313017350ce6b9b4e4830b929194601dc58a3ebbd3ce12207c31e"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-c84b4c8fc50904d247f0fa8aef59e04d50c3dd7f43cdb178f55cde2ab5c87491",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-32aa8588433aaa2981375edd530462e7ac0e151c7db28c6bd8a459a2e13e7c12",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-310cca470ad655e88c949409959a30be4c65a5fc182700b262e31b0f041a0966",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-9af52c64eb0c328216fdec3d60db145cd1424b230d0fcef55a2776d583fa2d5e"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-310cca470ad655e88c949409959a30be4c65a5fc182700b262e31b0f041a0966",
+        "start": 0,
+        "end": 659
+      }
+    ]
+  }
+}

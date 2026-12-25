@@ -1,0 +1,8 @@
+{
+  "basis": "stitch",
+  "direction": "reverse",
+  "tolerance": 1,
+  "a": [{"id":"Start","mm":0},{"id":"N","mm":80},{"id":"End","mm":200}],
+  "b": [{"id":"End","mm":0},{"id":"N","mm":110},{"id":"Start","mm":200}],
+  "ease": [0,0]
+}
